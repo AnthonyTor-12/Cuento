@@ -1,0 +1,304 @@
+/* --- style.css --- */
+
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    display: flex; flex-direction: column; min-height: 100vh;
+}
+
+.container { width: 90%; max-width: 1200px; margin: auto; }
+
+/* --- Encabezado --- */
+.main-header {
+    background-color: #fff;
+    border-bottom: 4px solid #bf0000; padding: 15px 0;
+}
+.header-content { display: flex; align-items: center; gap: 20px; }
+.logo { height: 80px; width: auto; }
+.title-container h1 {
+    font-size: 1.5rem; color: #2c3e50; text-transform: uppercase; font-weight: 700;
+}
+
+/* --- Navegación Horizontal --- */
+.main-nav {
+    background-color: #343a40; position: sticky; top: 0; z-index: 1000;
+}
+.nav-container ul {
+    list-style: none; display: flex; flex-flow: row nowrap; width: 100%;
+}
+.main-nav li {
+    flex: 1; border-right: 1px solid rgba(255,255,255,0.1); display: flex;
+}
+.main-nav li:last-child { border-right: none; }
+.main-nav a {
+    width: 100%; display: flex; justify-content: center; align-items: center;
+    padding: 15px 5px; color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 0.9rem; text-align: center;
+    line-height: 1.2; transition: background-color 0.3s;
+}
+.main-nav a:hover { background-color: #bf0000; }
+
+/* --- Contenido --- */
+main { flex: 1; padding: 40px 0; }
+.content-section {
+    background: #fff; padding: 40px; border-radius: 8px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05); margin-bottom: 40px;
+}
+
+/* --- BIENVENIDA (Centrada) --- */
+.intro-centered { text-align: center; margin-bottom: 50px; }
+.welcome-title { font-size: 2.2rem; color: #bf0000; margin-bottom: 10px; font-weight: 700; }
+.welcome-subtitle { font-size: 1.2rem; color: #555; font-style: italic; }
+.divider { border: 0; height: 1px; background: #ddd; margin: 20px auto; width: 80%; }
+
+/* --- DISEÑO ZIG-ZAG --- */
+
+/* Fila Contenedora: Pone texto e imagen lado a lado */
+.info-row {
+    display: flex;
+    align-items: center; /* Centra verticalmente imagen y texto */
+    gap: 40px;           /* Espacio entre texto e imagen */
+    margin-bottom: 80px; /* Espacio entre secciones */
+}
+
+/* Columnas internas */
+.text-col {
+    flex: 1; /* Ocupa 50% */
+}
+.img-col {
+    flex: 1; /* Ocupa 50% */
+    display: flex;
+    justify-content: center; /* Centra la imagen en su mitad */
+}
+
+/* Configuración Texto Estándar (Izquierda) */
+.text-col h3 {
+    font-size: 1.8rem; color: #2c3e50; margin-bottom: 15px;
+    border-left: 5px solid #bf0000; /* Decoración a la izquierda */
+    padding-left: 15px;
+}
+.text-col p, .text-col ul { text-align: justify; line-height: 1.8; }
+.detail-list { list-style-position: inside; }
+
+/* --- CLASE "REVERSE" (Para Símbolos) --- */
+/* Invierte el orden: Imagen Izq, Texto Der */
+.reverse-layout {
+    flex-direction: row-reverse; 
+}
+
+/* Alineación específica a la DERECHA para la sección invertida */
+.reverse-layout .text-col {
+    text-align: right; 
+}
+
+.reverse-layout .text-col h3 {
+    border-left: none;
+    border-right: 5px solid #bf0000; /* Pasa la decoración a la derecha */
+    padding-left: 0;
+    padding-right: 15px;
+}
+
+/* Alineamos también la lista a la derecha */
+.reverse-layout ul {
+    direction: rtl; /* Truco visual para que las viñetas queden a la derecha */
+    text-align: right;
+}
+
+/* --- IMÁGENES --- */
+.img-col img {
+    max-width: 100%;
+    width: 400px; /* Tamaño consistente */
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.img-col img:hover {
+    transform: scale(1.02); /* Pequeño efecto zoom */
+}
+
+/* --- Footer --- */
+.main-footer {
+    background-color: #2c3e50; color: #fff;
+    text-align: center; padding: 20px 0; margin-top: auto;
+}
+
+/* --- Responsive (Celulares) --- */
+@media (max-width: 768px) {
+    .header-content { flex-direction: column; text-align: center; }
+    
+    /* En celular, volvemos a columna vertical */
+    .info-row { flex-direction: column; gap: 20px; margin-bottom: 50px; }
+    
+    /* Quitamos el efecto reverso en celular para que el orden sea lógico (Texto -> Imagen) */
+    .reverse-layout { flex-direction: column; }
+    
+    /* Centramos o justificamos todo en celular */
+    .text-col, .reverse-layout .text-col { text-align: left; }
+    .text-col h3, .reverse-layout .text-col h3 { 
+        border: none; border-bottom: 3px solid #bf0000; 
+        padding: 0 0 10px 0; text-align: center;
+    }
+    .reverse-layout ul { direction: ltr; text-align: left; } /* Resetear lista */
+    
+    .img-col img { width: 100%; }
+    /* --- (Mantén todo el CSS anterior, agrega esto al final antes del Footer) --- */
+
+/* --- MISIÓN Y VISIÓN (Estilos Nuevos) --- */
+.mv-container {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 60px; /* Espacio antes de Servicios */
+    flex-wrap: wrap; /* Para que se adapte en celulares */
+}
+
+.mv-card {
+    flex: 1; /* Ambas tarjetas ocupan el mismo ancho */
+    background-color: #fcfcfc;
+    padding: 30px;
+    border-radius: 8px;
+    border-top: 5px solid #bf0000; /* Detalle institucional rojo arriba */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.mv-card:hover {
+    transform: translateY(-5px); /* Efecto de elevación al pasar el mouse */
+}
+
+.mv-card h3 {
+    text-align: center;
+    color: #bf0000;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.mv-card p {
+    text-align: justify;
+    line-height: 1.7;
+    color: #444;
+}
+
+/* Ajuste específico para la lista de servicios */
+.detail-list li {
+    margin-bottom: 10px;
+    position: relative;
+    padding-left: 10px;
+}
+
+/* Responsive para Misión/Visión */
+@media (max-width: 768px) {
+    .mv-container {
+        flex-direction: column; /* En celular una debajo de otra */
+    }
+}
+/* --- (Mantén todo el CSS anterior igual) --- */
+
+/* --- NUEVO: Estilos para Submenús (Dropdown) --- */
+
+/* El elemento padre (LI) debe ser relativo para contener al hijo absoluto */
+.main-nav li {
+    position: relative;
+    /* Mantenemos flex y border del diseño anterior */
+    flex: 1; 
+    border-right: 1px solid rgba(255,255,255,0.1); 
+    display: flex;
+    justify-content: center; /* Asegura que el contenido se centre */
+}
+
+/* El enlace principal sigue igual */
+.main-nav a {
+    width: 100%;
+    /* ... (resto de estilos de enlaces previos) ... */
+}
+
+/* El contenedor del Submenú (oculto por defecto) */
+.dropdown-menu {
+    display: none; /* Oculto */
+    position: absolute;
+    top: 100%; /* Justo debajo del botón principal */
+    left: 0;
+    width: 100%; /* Del mismo ancho que el padre */
+    min-width: 200px; /* O un poco más ancho si el texto es largo */
+    background-color: #2c3e50; /* Un poco más oscuro que el menú principal */
+    flex-direction: column; /* Los submenús van uno debajo de otro */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    padding: 0;
+    z-index: 9999;
+}
+
+/* Mostrar el submenú al pasar el mouse sobre el LI padre */
+.main-nav li:hover .dropdown-menu {
+    display: flex;
+}
+
+/* Estilos de los enlaces del submenú */
+.dropdown-menu li {
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    width: 100%;
+}
+
+.dropdown-menu a {
+    padding: 12px 15px;
+    font-size: 0.85rem;
+    text-align: left; /* Texto alineado a la izquierda en submenú */
+    justify-content: flex-start; /* Flex al inicio */
+}
+
+.dropdown-menu a:hover {
+    background-color: #bf0000;
+}
+
+/* --- ESTILOS PARA LA SECCIÓN DE CUENTOS VIRTUALES --- */
+.story-controls {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.control-btn {
+    font-size: 3rem; /* Emojis grandes */
+    cursor: pointer;
+    transition: transform 0.2s;
+    background: none;
+    border: none;
+    padding: 10px;
+    border-radius: 50%;
+    background-color: #f0f0f0;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.control-btn:hover {
+    transform: scale(1.2); /* Efecto zoom */
+    background-color: #bf0000;
+}
+
+/* Ocultar contenido por defecto */
+.media-content {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Animación suave al aparecer */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Clase activa para mostrar contenido */
+.media-content.active {
+    display: block;
+}
+}
